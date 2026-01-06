@@ -8,11 +8,97 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     
-    <!-- CSS Connections -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="patron.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+        }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .text-antique-gold { color: #d4af37; }
+        .bg-antique-gold { background-color: #d4af37; }
+        .text-parchment { color: #f5f5dc; }
+        .bg-obsidian { background: #0a0a0a; }
+        
+        .search-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .filter-chip {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-chip:hover, .filter-chip.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+        
+        .artisan-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        
+        .artisan-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+        }
+        
+        .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+        
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .artisan-card:hover .card-image-wrapper img {
+            transform: scale(1.05);
+        }
+        
+        .distance-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: #d4af37;
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .hidden-card {
+            display: none;
+        }
+    </style>
 </head>
-<body class="bg-obsidian text-parchment font-inter antialiased">
+<body class="bg-obsidian text-parchment antialiased">
 
     <!-- Navigation -->
     <nav class="border-b border-white/5 p-6 flex justify-between items-center bg-black/50 sticky top-0 z-50 backdrop-blur-md">
@@ -41,14 +127,14 @@
             
             <div class="search-container grid grid-cols-1 md:grid-cols-4 gap-2 p-2">
                 <div class="md:col-span-2">
-                    <input type="text" placeholder="Search craft (Pottery, Silk...)" 
+                    <input type="text" id="craftSearch" placeholder="Search craft (Pottery, Silk...)" 
                            class="w-full bg-transparent p-4 text-sm focus:outline-none">
                 </div>
                 <div class="border-l border-white/10">
-                    <input type="text" placeholder="City / Pincode" 
+                    <input type="text" id="locationSearch" placeholder="City / Pincode" 
                            class="w-full bg-transparent p-4 text-sm focus:outline-none">
                 </div>
-                <button class="bg-antique-gold text-black font-bold text-xs tracking-widest uppercase rounded-lg hover:bg-white transition-all">
+                <button id="searchBtn" class="bg-antique-gold text-black font-bold text-xs tracking-widest uppercase rounded-lg hover:bg-white transition-all">
                     Search
                 </button>
             </div>
@@ -57,19 +143,24 @@
 
     <!-- Category Filters -->
     <div class="max-w-6xl mx-auto px-6 mb-12 flex flex-wrap gap-4 justify-center">
-        <div class="filter-chip active">All Crafts</div>
-        <div class="filter-chip">Textiles</div>
-        <div class="filter-chip">Pottery</div>
-        <div class="filter-chip">Woodwork</div>
-        <div class="filter-chip">Metal Art</div>
+        <div class="filter-chip active" data-category="all">All Crafts</div>
+        <div class="filter-chip" data-category="textiles">Textiles</div>
+        <div class="filter-chip" data-category="pottery">Pottery</div>
+        <div class="filter-chip" data-category="woodwork">Woodwork</div>
+        <div class="filter-chip" data-category="metal">Metal Art</div>
+    </div>
+
+    <!-- Results Counter -->
+    <div class="max-w-7xl mx-auto px-6 mb-6">
+        <p id="resultsCount" class="text-parchment/40 text-sm">Showing <span id="countNum">8</span> artisans</p>
     </div>
 
     <!-- Artisan Grid -->
     <main class="max-w-7xl mx-auto px-6 pb-24">
-        <div class="artisan-grid grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div id="artisanGrid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
             
             <!-- Artisan Card 1 -->
-            <div class="artisan-card rounded-xl">
+            <div class="artisan-card rounded-xl" data-craft="pottery" data-location="khurja" data-name="rajesh prajapati">
                 <div class="card-image-wrapper">
                     <div class="distance-tag">1.2 KM AWAY</div>
                     <img src="https://images.unsplash.com/photo-1590736958176-566f1406564e?auto=format&fit=crop&q=80&w=800" alt="Artisan">
@@ -85,8 +176,134 @@
                 </div>
             </div>
 
-            <!-- More cards would be dynamically generated here -->
+            <!-- Artisan Card 2 -->
+            <div class="artisan-card rounded-xl" data-craft="textiles" data-location="varanasi" data-name="lakshmi devi">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">3.5 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Master Weaver</p>
+                    <h3 class="text-xl font-playfair mb-2">Lakshmi Devi</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Expert in Banarasi silk weaving with intricate gold thread work.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Varanasi, UP</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Artisan Card 3 -->
+            <div class="artisan-card rounded-xl" data-craft="woodwork" data-location="saharanpur" data-name="amir hussain">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">5.8 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Wood Carver</p>
+                    <h3 class="text-xl font-playfair mb-2">Amir Hussain</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Creating intricate wooden furniture with traditional carving techniques.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Saharanpur, UP</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan Card 4 -->
+            <div class="artisan-card rounded-xl" data-craft="metal" data-location="moradabad" data-name="suresh kumar">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">2.1 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1609743522471-83c84ce23e32?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Metal Craftsman</p>
+                    <h3 class="text-xl font-playfair mb-2">Suresh Kumar</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Mastering brass and copper handicrafts for three generations.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Moradabad, UP</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan Card 5 -->
+            <div class="artisan-card rounded-xl" data-craft="textiles" data-location="lucknow" data-name="fatima begum">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">4.2 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Chikankari Expert</p>
+                    <h3 class="text-xl font-playfair mb-2">Fatima Begum</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Specializing in delicate Lucknowi chikankari embroidery.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Lucknow, UP</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan Card 6 -->
+            <div class="artisan-card rounded-xl" data-craft="pottery" data-location="delhi" data-name="ramesh sharma">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">6.7 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Ceramic Artist</p>
+                    <h3 class="text-xl font-playfair mb-2">Ramesh Sharma</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Contemporary ceramic art with traditional blue pottery techniques.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Delhi, NCR</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan Card 7 -->
+            <div class="artisan-card rounded-xl" data-craft="woodwork" data-location="jaipur" data-name="dinesh joshi">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">8.3 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Furniture Maker</p>
+                    <h3 class="text-xl font-playfair mb-2">Dinesh Joshi</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Hand-carved wooden furniture with Rajasthani heritage designs.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Jaipur, RJ</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artisan Card 8 -->
+            <div class="artisan-card rounded-xl" data-craft="metal" data-location="udaipur" data-name="vikram singh">
+                <div class="card-image-wrapper">
+                    <div class="distance-tag">7.5 KM AWAY</div>
+                    <img src="https://images.unsplash.com/photo-1611348586804-61bf6c080437?auto=format&fit=crop&q=80&w=800" alt="Artisan">
+                </div>
+                <div class="p-6">
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-antique-gold font-bold mb-2">Silver Artisan</p>
+                    <h3 class="text-xl font-playfair mb-2">Vikram Singh</h3>
+                    <p class="text-parchment/40 text-xs leading-relaxed line-clamp-2">Traditional Rajasthani silver jewelry and decorative items.</p>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-parchment/30">Udaipur, RJ</span>
+                        <a href="#" class="text-[10px] text-antique-gold font-bold uppercase tracking-widest border-b border-antique-gold">View Portfolio</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-16">
+            <svg class="mx-auto h-16 w-16 text-parchment/20 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <h3 class="text-xl font-playfair text-parchment/60 mb-2">No artisans found</h3>
+            <p class="text-parchment/40 text-sm">Try adjusting your search or filters</p>
         </div>
     </main>
 
@@ -96,6 +313,96 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
         </svg>
     </a>
+
+    <script>
+        // Get all elements
+        const craftSearchInput = document.getElementById('craftSearch');
+        const locationSearchInput = document.getElementById('locationSearch');
+        const searchBtn = document.getElementById('searchBtn');
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const artisanCards = document.querySelectorAll('.artisan-card');
+        const resultsCount = document.getElementById('countNum');
+        const noResults = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+
+        // Search function
+        function performSearch() {
+            const craftQuery = craftSearchInput.value.toLowerCase().trim();
+            const locationQuery = locationSearchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            artisanCards.forEach(card => {
+                const cardCraft = card.dataset.craft.toLowerCase();
+                const cardLocation = card.dataset.location.toLowerCase();
+                const cardName = card.dataset.name.toLowerCase();
+
+                // Check if card matches search criteria
+                const matchesCraft = !craftQuery || 
+                    cardCraft.includes(craftQuery) || 
+                    cardName.includes(craftQuery);
+                
+                const matchesLocation = !locationQuery || 
+                    cardLocation.includes(locationQuery);
+
+                // Check if card matches current category filter
+                const matchesCategory = currentCategory === 'all' || 
+                    cardCraft === currentCategory;
+
+                // Show card only if it matches all criteria
+                if (matchesCraft && matchesLocation && matchesCategory) {
+                    card.classList.remove('hidden-card');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+
+            // Update results count
+            resultsCount.textContent = visibleCount;
+
+            // Show/hide no results message
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+
+        // Category filter function
+        function filterByCategory(category) {
+            currentCategory = category;
+            performSearch(); // Re-run search with new category
+        }
+
+        // Event listeners
+        searchBtn.addEventListener('click', performSearch);
+
+        craftSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        locationSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Real-time search (optional)
+        craftSearchInput.addEventListener('input', performSearch);
+        locationSearchInput.addEventListener('input', performSearch);
+
+        // Filter chip clicks
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                // Remove active class from all chips
+                filterChips.forEach(c => c.classList.remove('active'));
+                // Add active class to clicked chip
+                chip.classList.add('active');
+                // Filter by category
+                const category = chip.dataset.category;
+                filterByCategory(category);
+            });
+        });
+    </script>
 
 </body>
 </html>

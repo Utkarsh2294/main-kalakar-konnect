@@ -1,7 +1,4 @@
-const API_BASE_URL =
-  location.hostname === 'localhost'
-    ? 'http://localhost:5000/api/artisans'
-    : '/api/artisans';
+const API_BASE_URL = '/api/artisans';
 
 /* =========================
    PAGE DETECTION
@@ -18,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* =========================
-   ARTISAN REGISTRATION
+   ARTISAN REGISTRATION (SHOW GEMINI PREVIEW)
 ========================= */
 function initRegistrationLogic() {
   const form = document.getElementById('artisanForm');
@@ -56,12 +53,47 @@ function initRegistrationLogic() {
             body: JSON.stringify(payload)
           });
 
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error);
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || 'Server error');
+          }
 
-          window.location.href = 'patron.html';
+          /* ===== GEMINI RESPONSE ===== */
+          const data = await res.json();
+          const artisan = data.artisan;
+
+          /* ===== SHOW AI PREVIEW ===== */
+          const preview = document.getElementById('portfolioPreview');
+          const content = document.getElementById('portfolioContent');
+
+          preview.classList.remove('hidden');
+
+          content.innerHTML = `
+            <p class="text-xs uppercase tracking-widest text-antique-gold mb-4">
+              ${artisan.craft}
+            </p>
+
+            <h3 class="text-3xl font-playfair mb-6">
+              ${artisan.shopName}
+            </h3>
+
+            <p class="text-parchment/70 italic mb-8">
+              "${artisan.aiBio}"
+            </p>
+
+            <div class="flex justify-between text-xs text-parchment/40">
+              <span>${artisan.address?.city || ''}</span>
+              <span>${artisan.experience || '—'} years experience</span>
+            </div>
+          `;
+
+          preview.scrollIntoView({ behavior: 'smooth' });
+
+          btn.innerText = 'PORTFOLIO GENERATED';
+
         } catch (err) {
-          alert(err.message);
+          console.error('Registration error:', err);
+          alert(err.message || 'Failed to register. Please try again.');
           btn.disabled = false;
           btn.innerText = originalText;
         }
@@ -76,7 +108,7 @@ function initRegistrationLogic() {
 }
 
 /* =========================
-   LIVE PREVIEW (FIXED)
+   LIVE PREVIEW (RAW STORY)
 ========================= */
 function initLivePreview() {
   const form = document.getElementById('artisanForm');
@@ -113,7 +145,7 @@ function initLivePreview() {
 }
 
 /* =========================
-   EXPLORE ARTISANS (FIXED)
+   EXPLORE ARTISANS
 ========================= */
 function initExploreLogic() {
   const grid = document.querySelector('.artisan-grid');
@@ -134,6 +166,9 @@ function initExploreLogic() {
       const res = await fetch(
         `${API_BASE_URL}/search?userLat=${lat}&userLng=${lng}`
       );
+
+      if (!res.ok) throw new Error(`Server returned ${res.status}`);
+
       const artisans = await res.json();
 
       if (!artisans.length) {
@@ -150,13 +185,14 @@ function initExploreLogic() {
           <h3>${a.shopName}</h3>
           <p>${a.craft}</p>
           <p>"${a.aiBio || a.story}"</p>
-          <span>${a.distance} km</span>
+          <span>${a.distance.toFixed(1)} km</span>
         </div>
       `).join('');
-    } catch {
+    } catch (err) {
+      console.error('Load artisans error:', err);
       grid.innerHTML = `
         <div class="col-span-full text-center py-20 text-red-500">
-          Failed to load artisans.
+          Failed to load artisans. Please refresh the page.
         </div>
       `;
     }
