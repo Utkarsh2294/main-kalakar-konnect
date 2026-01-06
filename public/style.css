@@ -1,0 +1,49 @@
+/* Custom Palette & Variables */
+:root {
+    --charcoal: #121212;
+    --charcoal-light: #1a1a1a;
+    --gold: #D4AF37;
+    --saffron: #F4C430;
+    --cream: #F5F5F5;
+}
+
+body {
+    background-color: var(--charcoal);
+    color: var(--cream);
+    scroll-behavior: smooth;
+}
+
+.bg-charcoal { background-color: var(--charcoal); }
+.bg-charcoal-light { background-color: var(--charcoal-light); }
+.text-gold { color: var(--gold); }
+.text-cream { color: var(--cream); }
+.bg-gold { background-color: var(--gold); }
+.bg-saffron { background-color: var(--saffron); }
+.border-gold { border-color: var(--gold); }
+
+/* Typography */
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-animate {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* Custom Utilities */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}

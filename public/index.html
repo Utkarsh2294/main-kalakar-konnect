@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalakaar Konnect | Connecting Artisans with Admirers</title>
+    <!-- Tailwind CSS for modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for Serifs, Inter for Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-charcoal text-cream font-inter">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-charcoal/90 backdrop-blur-md border-b border-gold/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-playfair font-bold text-gold tracking-wider">
+                KALAKAAR <span class="text-cream">KONNECT</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+                <a href="index.html" class="hover:text-gold transition">Home</a>
+                <a href="#" class="hover:text-gold transition">Explore</a>
+                <a href="#" class="hover:text-gold transition">About</a>
+                <a href="#" class="hover:text-gold transition">Contact</a>
+            </div>
+            <a href="artisan-reg.html" class="bg-gold text-charcoal px-6 py-2 rounded-full font-bold text-xs uppercase tracking-tighter hover:bg-saffron transition">
+                Join as Artisan
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal/60 to-charcoal z-10"></div>
+            <img src="https://images.unsplash.com/photo-1596408402071-2cf200c14b7e?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover scale-110" alt="The Artisan's Touch">
+        </div>
+        
+        <div class="relative z-20 text-center px-4 max-w-4xl">
+            <h1 class="text-5xl md:text-7xl font-playfair mb-6 leading-tight">
+                Connecting <span class="text-gold italic">Artisans</span> <br> with Admirers
+            </h1>
+            <p class="text-lg md:text-xl text-cream/80 mb-10 font-light tracking-wide">
+                Experience the soul of traditional craftsmanship. Discover unique stories, 
+                support local talent, and bring home authentic heritage.
+            </p>
+            <!-- Hero Section Update -->
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+    <a href="patron.html" class="bg-gold hover:bg-saffron text-charcoal px-10 py-4 rounded-sm font-bold transition duration-300 text-center">
+        EXPLORE ARTISANS
+    </a>
+    <a href="mission.html" class="border border-cream/30 hover:border-gold px-10 py-4 rounded-sm font-bold transition duration-300 text-center">
+        OUR MISSION
+    </a>
+</div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 bg-charcoal-light">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-playfair text-center mb-16 underline decoration-gold underline-offset-8">How It Works</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center p-8 border border-gold/5 bg-charcoal/50 rounded-lg">
+                    <div class="text-gold text-4xl mb-4 font-playfair">01</div>
+                    <h3 class="text-xl font-bold mb-3 font-playfair">Discover</h3>
+                    <p class="text-cream/60 font-light">Search for traditional crafts by category or find master artisans in your local area.</p>
+                </div>
+                <div class="text-center p-8 border border-gold/5 bg-charcoal/50 rounded-lg">
+                    <div class="text-gold text-4xl mb-4 font-playfair">02</div>
+                    <h3 class="text-xl font-bold mb-3 font-playfair">Connect</h3>
+                    <p class="text-cream/60 font-light">Read AI-curated stories of heritage and view high-quality portfolios of handcrafted products.</p>
+                </div>
+                <div class="text-center p-8 border border-gold/5 bg-charcoal/50 rounded-lg">
+                    <div class="text-gold text-4xl mb-4 font-playfair">03</div>
+                    <h3 class="text-xl font-bold mb-3 font-playfair">Support</h3>
+                    <p class="text-cream/60 font-light">Reach out directly to artisans, buy authentic pieces, and help preserve dying art forms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Artisans Preview -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-playfair">Featured Artisans</h2>
+                    <p class="text-gold mt-2">The masters of their craft</p>
+                </div>
+                <a href="#" class="text-sm border-b border-gold text-gold pb-1 hover:text-saffron transition">View All Artisans</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Artisan Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" alt="Pottery">
+                    </div>
+                    <h4 class="text-xl font-playfair">Master Ramesh</h4>
+                    <p class="text-gold text-sm mb-2">Blue Pottery • Jaipur, Rajasthan</p>
+                    <p class="text-cream/50 text-sm line-clamp-2">Carrying a 400-year-old family legacy of cobalt blue ceramic art...</p>
+                </div>
+                <!-- Artisan Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1590424744257-fdb03ed78ae0?auto=format&fit=crop&q=80&w=800" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" alt="Weaving">
+                    </div>
+                    <h4 class="text-xl font-playfair">Sita Devi</h4>
+                    <p class="text-gold text-sm mb-2">Madhubani Painting • Mithila, Bihar</p>
+                    <p class="text-cream/50 text-sm line-clamp-2">Transforming walls and canvases into tales of mythology and nature...</p>
+                </div>
+                <!-- Artisan Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1621932953986-15fcf084da0f?auto=format&fit=crop&q=80&w=800" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" alt="Woodwork">
+                    </div>
+                    <h4 class="text-xl font-playfair">Arjun Vishwakarma</h4>
+                    <p class="text-gold text-sm mb-2">Teakwood Carving • Saharanpur, UP</p>
+                    <p class="text-cream/50 text-sm line-clamp-2">Intricate floral patterns hand-carved into premium seasonal teakwood...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gold/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="text-2xl font-playfair font-bold text-gold mb-6">
+                KALAKAAR <span class="text-cream">KONNECT</span>
+            </div>
+            <p class="text-cream/40 text-sm max-w-md mx-auto mb-8">
+                Empowering the hands that create. Join us in preserving the cultural identity of local craftsmen.
+            </p>
+            <div class="flex justify-center space-x-6 mb-8 text-cream/60">
+                <a href="#" class="hover:text-gold transition text-xs uppercase tracking-widest">Instagram</a>
+                <a href="#" class="hover:text-gold transition text-xs uppercase tracking-widest">Twitter</a>
+                <a href="#" class="hover:text-gold transition text-xs uppercase tracking-widest">Facebook</a>
+            </div>
+            <p class="text-xs text-cream/20">&copy; 2024 Kalakaar Konnect. Built with Respect for Tradition.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

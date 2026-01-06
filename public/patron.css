@@ -1,0 +1,98 @@
+/* KALAKAAR KONNECT - Explore Gallery Styles */
+
+:root {
+    --obsidian: #0A0A0A;
+    --antique-gold: #C5A059;
+    --parchment: #E8E2D6;
+    --glass-border: rgba(197, 160, 89, 0.1);
+}
+
+/* Glassmorphism Search Bar */
+.search-container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+}
+
+.search-container:focus-within {
+    border-color: var(--antique-gold);
+    box-shadow: 0 20px 50px rgba(197, 160, 89, 0.1);
+}
+
+/* Artisan Cards */
+.artisan-card {
+    background: #111;
+    border: 1px solid transparent;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.artisan-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--antique-gold);
+    background: #161616;
+}
+
+/* Image Reveal Effect */
+.card-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+}
+
+.card-image-wrapper img {
+    transition: transform 0.8s ease;
+}
+
+.artisan-card:hover .card-image-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Distance Badge */
+.distance-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    color: var(--antique-gold);
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 1px solid var(--antique-gold);
+    z-index: 10;
+}
+
+/* Category Filter Chips */
+.filter-chip {
+    padding: 8px 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: rgba(232, 226, 214, 0.5);
+}
+
+.filter-chip:hover, .filter-chip.active {
+    border-color: var(--antique-gold);
+    color: var(--antique-gold);
+    background: rgba(197, 160, 89, 0.05);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.artisan-grid > div {
+    animation: fadeInUp 0.6s ease-out forwards;
+}

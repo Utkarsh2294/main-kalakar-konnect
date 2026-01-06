@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Legacy | Kalakaar Konnect Registration</title>
+    
+    <!-- Tailwind for Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Linked CSS Files -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="artisan-reg.css">
+
+    <style>
+        /* Inline overrides to ensure the new palette is active immediately */
+        :root {
+            --obsidian: #0A0A0A;
+            --antique-gold: #C5A059;
+            --raw-sienna: #D27D2D;
+            --parchment: #E8E2D6;
+        }
+        
+        .text-antique-gold { color: var(--antique-gold); }
+        .bg-obsidian { background-color: var(--obsidian); }
+        .border-gold-soft { border-color: rgba(197, 160, 89, 0.2); }
+    </style>
+</head>
+<body class="bg-obsidian text-parchment font-inter antialiased">
+
+    <!-- Minimal Navigation -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center backdrop-blur-sm">
+        <a href="index.html" class="text-2xl font-playfair font-bold tracking-tighter hover:opacity-80 transition">
+            <span class="text-antique-gold">KALAKAAR</span> KONNECT
+        </a>
+        <a href="index.html" class="text-xs uppercase tracking-[0.2em] border-b border-antique-gold pb-1 hover:text-antique-gold transition">
+            Back to Home
+        </a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-24">
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-playfair mb-6">
+                Become a <span class="italic text-antique-gold">Partner</span>
+            </h1>
+            <p class="text-parchment/60 max-w-xl mx-auto font-light leading-relaxed">
+                Step into the digital age without losing your soul. Provide your details, and our AI will curate a professional artisan portfolio for you.
+            </p>
+        </header>
+
+        <!-- Registration Form -->
+        <form id="artisanForm" class="space-y-12">
+            
+            <!-- STEP 1: IDENTITY -->
+            <section class="form-step">
+                <div class="section-header">01. Identity & Craft</div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="flex flex-col">
+                        <label for="shopName">Shop / Studio Name</label>
+                        <input type="text" id="shopName" name="shopName" placeholder="e.g. Blue Earth Pottery" required>
+                    </div>
+                    <div class="flex flex-col">
+                        <label for="craft">Primary Craft</label>
+                        <select id="craft" name="craft" required>
+                            <option value="" disabled selected>Select your craft</option>
+                            <option value="pottery">Pottery & Ceramics</option>
+                            <option value="weaving">Handloom Weaving</option>
+                            <option value="woodwork">Intricate Woodcarving</option>
+                            <option value="jewelry">Tribal Jewelry</option>
+                            <option value="painting">Traditional Painting (Madhubani/Pattachitra)</option>
+                            <option value="metal">Dhokra Metal Craft</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: LOCATION -->
+            <section class="form-step">
+                <div class="section-header">02. Workshop Location</div>
+                <div class="space-y-6">
+                    <div class="flex flex-col">
+                        <label for="address">Full Workshop Address</label>
+                        <input type="text" id="address" name="address" placeholder="Street, Landmark, Area" required>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="flex flex-col">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="e.g. Jaipur" required>
+                        </div>
+                        <div class="flex flex-col">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" name="pincode" placeholder="6-digit code" required>
+                        </div>
+                        <div class="flex flex-col">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" name="country" value="India" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: THE HERITAGE (AI INPUT) -->
+            <section class="form-step">
+                <div class="section-header">03. Your Heritage</div>
+                <div class="space-y-6">
+                    <div class="flex flex-col w-full md:w-1/3">
+                        <label for="experience">Years of Experience</label>
+                        <input type="number" id="experience" name="experience" placeholder="e.g. 25" required>
+                    </div>
+                    <div class="flex flex-col">
+                        <label for="story">Your Story (The Soul of your Portfolio)</label>
+                        <textarea id="story" name="story" rows="6" 
+                            placeholder="Tell us about your journey. How did you learn? Is it a family legacy? What inspires your designs?" required></textarea>
+                        <p class="mt-3 text-[10px] text-raw-sienna uppercase tracking-widest font-bold">
+                            ✨ Our AI will use this to write your professional bio.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4: PRODUCTS -->
+            <section class="form-step">
+                <div class="section-header">04. Featured Creation</div>
+                <div class="product-upload-zone space-y-6">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="flex flex-col text-left">
+                            <label for="prodName">Product Name</label>
+                            <input type="text" id="prodName" name="prodName" placeholder="e.g. Cobalt Blue Vase">
+                        </div>
+                        <div class="flex flex-col text-left">
+                            <label for="prodPrice">Approx. Price (INR)</label>
+                            <input type="number" id="prodPrice" name="prodPrice" placeholder="e.g. 1500">
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-left">
+                        <label>Upload Product Gallery</label>
+                        <input type="file" id="prodImages" name="prodImages" multiple accept="image/*">
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA BUTTON -->
+            <div class="pt-8">
+                <button type="submit" class="btn-generate">
+                    Generate My AI Portfolio
+                </button>
+                <p class="text-center mt-6 text-xs text-parchment/40 italic">
+                    By clicking, you agree to showcase your heritage with Kalakaar Konnect.
+                </p>
+            </div>
+        </form>
+        <!-- ===============================
+     AI PORTFOLIO PREVIEW
+=============================== -->
+<section id="portfolioPreview" class="hidden mt-24 border-t border-white/10 pt-20">
+  <div class="text-center mb-16">
+    <h2 class="text-4xl font-playfair mb-4">
+      Your <span class="italic text-antique-gold">AI Portfolio</span>
+    </h2>
+    <p class="text-parchment/60 font-light">
+      This is how patrons will see your craft.
+    </p>
+  </div>
+
+  <div id="portfolioContent" class="max-w-3xl mx-auto bg-black/40 p-10 rounded-lg border border-white/5">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[10px] uppercase tracking-[0.3em] text-parchment/30">
+            &copy; 2024 Kalakaar Konnect • Authenticity Guaranteed
+        </p>
+    </footer>
+    
+
+    <!-- JS Logic for Form Interaction -->
+    <script src="js/main.js"></script>
+</body>
+</html>

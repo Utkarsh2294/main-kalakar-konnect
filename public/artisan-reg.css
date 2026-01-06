@@ -1,0 +1,128 @@
+/* KALAKAAR KONNECT - Premium Artisan Registration */
+
+:root {
+    --obsidian: #0A0A0A;
+    --obsidian-light: #141414;
+    --antique-gold: #C5A059;
+    --raw-sienna: #D27D2D;
+    --parchment: #E8E2D6;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+body {
+    background-color: var(--obsidian);
+    color: var(--parchment);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(197, 160, 89, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(210, 125, 45, 0.05) 0%, transparent 20%);
+}
+
+/* Form Container Logic */
+#artisanForm {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Floating Glass Sections */
+section.form-step {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 160, 89, 0.1);
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+section.form-step:hover {
+    border-color: rgba(197, 160, 89, 0.3);
+}
+
+/* Elegant Typography */
+.section-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--antique-gold);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.section-header::after {
+    content: "";
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to right, rgba(197, 160, 89, 0.5), transparent);
+}
+
+/* Inputs & Textareas */
+input, select, textarea {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(232, 226, 214, 0.1) !important;
+    color: var(--parchment) !important;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--antique-gold) !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.1);
+}
+
+/* Label Refinement */
+label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: rgba(232, 226, 214, 0.5);
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+/* Special Focus for "The Story" - The AI Input */
+textarea[name="story"] {
+    border-left: 3px solid var(--raw-sienna) !important;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* The "Featured Product" Box */
+.product-upload-zone {
+    border: 2px dashed rgba(210, 125, 45, 0.3);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    background: rgba(210, 125, 45, 0.02);
+}
+
+/* Premium Button Animation */
+.btn-generate {
+    background: linear-gradient(135deg, var(--antique-gold) 0%, var(--raw-sienna) 100%);
+    color: var(--obsidian);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 1.5rem;
+    border-radius: 50px; /* Pill shape for modern look */
+    border: none;
+    box-shadow: 0 10px 30px rgba(210, 125, 45, 0.2);
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-generate:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(210, 125, 45, 0.4);
+    letter-spacing: 0.25em;
+}
+
+/* Hide scrollbar for clean look */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--antique-gold); border-radius: 10px; }
